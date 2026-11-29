@@ -5,6 +5,13 @@ All notable changes to sitemap-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- The private `ceil_div` and `max` of `sitemapdoc` are `int.ceil_div` and `math.max`, and the private `is_digit` and `is_letter` of `sitemapurl` are `ascii.is_digit` and `ascii.is_alpha`, and the scheme test uses `ascii.is_alnum`, 15 lines.  No signature or answer of the package changed.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.1 — 2026-10-25
 
 A call that passes a variable to a `var` parameter now writes the `var` marker, which the 0.21.1 compiler asks for (E2050).  The package needs Novo 0.21.1 or later.  A file that names a sibling module's type, function or constant now has the `use` line for that module (E2033, E2003).  No signature and no behaviour changed.

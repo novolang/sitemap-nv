@@ -300,7 +300,7 @@ pub fn is_datetime_shaped(text: Str) -> Bool []
         if at(text, i) == '.'
             i = i + 1
             let start = i
-            while is_digit(at(text, i))
+            while ascii.is_digit(at(text, i))
                 i = i + 1
             if i == start
                 return false
@@ -352,7 +352,7 @@ fn seven() -> [SitemapChangefreq]
 // Whether a text holds nothing but ASCII digits.
 fn digits_only(t: Str) -> Bool
     for i in 0..str.len(t)
-        if not is_digit(at(t, i))
+        if not ascii.is_digit(at(t, i))
             return false
     true
 
@@ -384,20 +384,14 @@ fn zone_at(t: Str, i: Int) -> Bool
 // Whether a text is a URL scheme: a letter, then letters, digits, `+`,
 // `-` and `.`.
 fn is_scheme(t: Str) -> Bool
-    if not is_letter(at(t, 0))
+    if not ascii.is_alpha(at(t, 0))
         return false
     for i in 1..str.len(t)
         let b = at(t, i)
-        if not (is_letter(b) or is_digit(b) or b == '+' or b == '-' or b == '.')
+        if not (ascii.is_alnum(b) or b == '+' or b == '-' or b == '.')
             return false
     true
 
 // The byte at `i`, or -1 past the end.
 fn at(t: Str, i: Int) -> Int
     str.byte_at_or(t, i, -1)
-
-fn is_digit(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
-fn is_letter(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z'

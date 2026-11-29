@@ -166,7 +166,7 @@ pub fn check_index(i: SitemapIndex, l: SitemapLimits) -> SitemapReport []
         bytes: size,
         over_entries: entries > l.max_entries,
         over_bytes: size > l.max_bytes,
-        files_needed: max(ceil_div(entries, l.max_entries), ceil_div(size, l.max_bytes)) }
+        files_needed: math.max(int.ceil_div(entries, l.max_entries), int.ceil_div(size, l.max_bytes)) }
 
 // Whether a document conforms: neither limit exceeded.
 //
@@ -328,12 +328,3 @@ fn last_slash(t: Str) -> Int
         if str.byte_at_or(t, i, 0) == '/'
             found = i
     found
-
-// `a / b` rounded up, for a positive `b`.
-fn ceil_div(a: Int, b: Int) -> Int
-    (a + b - 1) / b
-
-fn max(a: Int, b: Int) -> Int
-    if a > b
-        return a
-    b
